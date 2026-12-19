@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolioData'
+import { getComposeEmailUrl, PROFILE, PROJECTS, type ProjectItem } from '../data/portfolioData'
 
 interface FooterProps {
   showGrid: boolean
@@ -135,7 +135,12 @@ export function Footer({
             <p className="font-tech text-[11px] text-neutral-500">CONNECT</p>
             <ul className="mt-3 space-y-2 text-sm text-neutral-800">
               <li>
-                <a href={`mailto:${PROFILE.email}`} className="break-all hover:opacity-60">
+                <a
+                  href={getComposeEmailUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="break-all hover:opacity-60"
+                >
                   Email
                 </a>
               </li>
@@ -196,7 +201,12 @@ export function Footer({
           >
             LINKEDIN
           </a>
-          <a href={`mailto:${PROFILE.email}`} className="hover:opacity-60">
+          <a
+            href={getComposeEmailUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:opacity-60"
+          >
             EMAIL
           </a>
         </div>

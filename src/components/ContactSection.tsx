@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PROFILE } from '../data/portfolioData'
+import { getComposeEmailUrl, PROFILE } from '../data/portfolioData'
 import { DotChevronRight } from './DotIcons'
 
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`
@@ -19,11 +19,10 @@ export function ContactSection() {
   const canSubmit =
     !sending && trimmedName.length > 0 && trimmedEmail.includes('@') && trimmedMessage.length > 0
 
-  const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+  const composeHref = getComposeEmailUrl(
     `Portfolio Inquiry from ${trimmedName || 'Visitor'}${includeResume ? ' (Resume Request)' : ''}`,
-  )}&body=${encodeURIComponent(
     `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}\n\nSent via Harsh Patel Portfolio`,
-  )}`
+  )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -189,22 +188,32 @@ export function ContactSection() {
               </p>
               {status.type === 'error' && (
                 <a
-                  href={mailtoHref}
+                  href={composeHref}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-block font-tech text-[11px] text-white underline underline-offset-4 hover:opacity-80"
                 >
-                  OPEN IN EMAIL APP INSTEAD ↗
+                  OPEN COMPOSE EMAIL PAGE INSTEAD ↗
                 </a>
               )}
             </div>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-white/10 pt-5 font-tech text-[11px] text-neutral-400">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-5 font-tech text-[11px] text-neutral-400">
+            <a
+              href={getComposeEmailUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+            >
+              {PROFILE.email.toUpperCase()}
+            </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="underline decoration-white/30 underline-offset-4 hover:text-white"
+              className="rounded border border-white/15 px-2 py-0.5 text-[10px] text-neutral-300 transition-colors hover:border-white/40 hover:text-white"
             >
-              {copied ? 'COPIED: HARSHNPATEL.WORK@GMAIL.COM' : 'COPY: HARSHNPATEL.WORK@GMAIL.COM'}
+              {copied ? 'COPIED' : 'COPY'}
             </button>
             <span>·</span>
             <a

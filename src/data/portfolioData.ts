@@ -45,6 +45,7 @@ export const PROFILE = {
   githubHandle: 'Harsh-Patel174',
   githubUrl: 'https://github.com/Harsh-Patel174',
   linkedinUrl: 'https://www.linkedin.com/in/harsh-patel3/',
+  websiteUrl: 'https://harsh-n-patel.onrender.com/',
   portraitUrl: '/images/harsh-portrait.jpg',
   education: {
     degree: 'Bachelor of Computer Applications (BCA) — Honours',
@@ -60,7 +61,7 @@ export const PROFILE = {
       eyebrow: 'NIXAFIN · OCT 2026 – PRESENT',
       headline: 'Engineering responsive payment & product workflows at NixaFin.',
       description:
-        'BCA Honours student and Full-Stack MERN Developer building end-to-end web applications with MongoDB, Express.js, React, Node.js, TypeScript, Tailwind CSS, Framer Motion, and REST APIs.',
+        'BCA Honours student and Full-Stack MERN Developer building scalable end-to-end web applications with MongoDB, Express.js, React, Node.js, TypeScript, Tailwind CSS, Framer Motion, and REST APIs.',
       bullets: [
         'Developing frontend interfaces and contributing to UI/UX design for web applications.',
         'Integrating APIs and handling frontend requests and responses to communicate with backend services.',
@@ -83,7 +84,28 @@ export const PROFILE = {
       score: '73% overall score',
       year: '2026',
     },
+    {
+      issuer: 'Holla',
+      title: 'Scientific Report Writing & Resume Building using LaTeX',
+      tier: 'Course Certificate',
+      score: '50/50 score (100%)',
+      year: 'Dec 2026',
+    },
   ],
+}
+
+/**
+ * Builds a Gmail web compose URL so clicking an email opens a compose page directly.
+ */
+export function getComposeEmailUrl(subject?: string, body?: string): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: PROFILE.email,
+  })
+  if (subject) params.set('su', subject)
+  if (body) params.set('body', body)
+  return `https://mail.google.com/mail/?${params.toString()}`
 }
 
 export const DISCIPLINES: DisciplineItem[] = [
@@ -92,7 +114,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     label: 'FRONTEND',
     title: 'Frontend Architecture',
     subtitle: 'Type-safe component systems and responsive SPA interfaces.',
-    skills: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
+    skills: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'WordPress'],
     highlight: 'Core production stack at NixaFin',
     schematic: 'frontend',
   },

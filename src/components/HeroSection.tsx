@@ -54,7 +54,7 @@ export function HeroSection({ onExploreWork, onOpenConnect }: HeroSectionProps) 
             className="mt-5 max-w-[540px] text-base leading-relaxed text-neutral-300 md:text-[17px]"
           >
             Full-Stack MERN Developer Intern at{' '}
-            <span className="text-white">NixaFin</span>, building end-to-end web applications with
+            <span className="text-white">NixaFin</span>, building scalable web applications with
             MongoDB, Express.js, React, Node.js, TypeScript, Tailwind CSS, and Framer Motion.
           </p>
 

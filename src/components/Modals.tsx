@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { DISCIPLINES, PROFILE, PROJECTS, type ProjectItem } from '../data/portfolioData'
+import {
+  DISCIPLINES,
+  getComposeEmailUrl,
+  PROFILE,
+  PROJECTS,
+  type ProjectItem,
+} from '../data/portfolioData'
 import { ProjectSchematic } from './CardSchematics'
 import { DotChevronRight, DotClose, DotExternalIcon } from './DotIcons'
 
@@ -356,7 +362,9 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <DotChevronRight size={14} />
           </button>
           <a
-            href={`mailto:${PROFILE.email}`}
+            href={getComposeEmailUrl()}
+            target="_blank"
+            rel="noreferrer"
             className="font-tech text-[11px] text-[#0a0a0a] underline underline-offset-4"
           >
             {PROFILE.email.toUpperCase()}
@@ -446,14 +454,15 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
             <span>GITHUB / HARSH-PATEL174</span>
             <DotExternalIcon size={14} />
           </a>
-          <button
-            type="button"
-            onClick={() => copy('email', PROFILE.email)}
+          <a
+            href={getComposeEmailUrl()}
+            target="_blank"
+            rel="noreferrer"
             className="flex w-full items-center justify-between rounded-lg bg-white px-4 py-3 font-tech text-xs text-[#0a0a0a] hover:bg-neutral-50"
           >
-            <span>{copiedField === 'email' ? 'COPIED EMAIL!' : PROFILE.email.toUpperCase()}</span>
-            <DotChevronRight size={14} />
-          </button>
+            <span>{PROFILE.email.toUpperCase()}</span>
+            <DotExternalIcon size={14} />
+          </a>
           <button
             type="button"
             onClick={() => copy('phone', PROFILE.phone)}
