@@ -201,6 +201,31 @@ select:focus-visible {
   box-shadow: none;
 }
 
+/* Prevent Chrome/Edge autofill from painting light-blue background over dark inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #232323 inset !important;
+  box-shadow: 0 0 0 1000px #232323 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  color-scheme: dark;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #2d2d2d inset !important;
+  box-shadow: 0 0 0 1000px #2d2d2d inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  color-scheme: dark;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
 /* Nothing-style neutral charcoal text selection with pure white text */
 ::selection {
   background-color: #545454;

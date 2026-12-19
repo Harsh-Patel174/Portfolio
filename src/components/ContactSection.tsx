@@ -181,7 +181,7 @@ export function ContactSection() {
               <p
                 role="status"
                 className={`font-tech text-[11px] ${
-                  status.type === 'success' ? 'text-[#ffeb00]' : 'text-[#d71921]'
+                  status.type === 'success' ? 'text-emerald-400' : 'text-[#d71921]'
                 }`}
               >
                 {status.text}
