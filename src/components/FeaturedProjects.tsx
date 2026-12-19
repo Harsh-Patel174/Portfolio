@@ -8,7 +8,7 @@ interface FeaturedProjectsProps {
 
 export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
   const aquapay = PROJECTS.find((p) => p.id === 'aquapay') ?? PROJECTS[0]
-  const gitcrawler = PROJECTS.find((p) => p.id === 'gitcrawler') ?? PROJECTS[1]
+  const collab = PROJECTS.find((p) => p.id === 'collab') ?? PROJECTS[1]
 
   return (
     <section id="work" className="mt-24 px-2 md:mt-36">
@@ -25,8 +25,8 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
               </h2>
             </div>
             <p className="max-w-[320px] text-sm text-neutral-600">
-              Production internship modules and full-stack web applications shipped with clean state
-              and API contracts.
+              Production internship modules and full-stack collaborative workspaces shipped with
+              clean state and API contracts.
             </p>
           </div>
         </div>
@@ -75,7 +75,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
             <p className="mt-1 text-sm text-neutral-600">{aquapay.tagline}</p>
           </div>
 
-          {/* Right Card — GitCrawler */}
+          {/* Right Card — Collab */}
           <div
             data-card="true"
             data-gsap-item="true"
@@ -83,45 +83,45 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
           >
             <button
               type="button"
-              onClick={() => onSelectProject(gitcrawler)}
-              aria-label={`Inspect ${gitcrawler.title}`}
+              onClick={() => onSelectProject(collab)}
+              aria-label={`Inspect ${collab.title}`}
               className="flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-lg bg-black/[0.04] text-left"
             >
               <div className="flex w-full shrink-0 items-center justify-between px-3 pt-2.5">
-                <span className="font-ndot text-xs text-neutral-600">{gitcrawler.code}</span>
-                <span className="font-tech text-[10px] text-neutral-500">GITHUB REST API</span>
+                <span className="font-ndot text-xs text-neutral-600">{collab.code}</span>
+                <span className="font-tech text-[10px] text-neutral-500">{collab.context}</span>
               </div>
               <div className="min-h-0 w-full flex-1">
-                <ProjectSchematic type={gitcrawler.schematic} />
+                <ProjectSchematic type={collab.schematic} />
               </div>
             </button>
 
             <div className="mt-3 flex items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={() => onSelectProject(gitcrawler)}
+                onClick={() => onSelectProject(collab)}
                 className="flex items-center gap-1.5 font-tech text-xs text-[#0a0a0a]"
               >
                 <span className="underline decoration-black/40 underline-offset-4 group-hover:decoration-black">
-                  {gitcrawler.shortLabel}
+                  {collab.shortLabel}
                 </span>
                 <DotChevronRight size={14} />
               </button>
 
-              {gitcrawler.liveUrl && (
+              {collab.liveUrl && (
                 <a
-                  href={gitcrawler.liveUrl}
+                  href={collab.liveUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-[#0a0a0a] uppercase transition-colors hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white"
                 >
                   <span className="size-1.5 rounded-full bg-[#d71921]" aria-hidden="true" />
-                  <span>LIVE</span>
+                  <span>LIVE DEMO</span>
                   <DotExternalIcon size={11} />
                 </a>
               )}
             </div>
-            <p className="mt-1 text-sm text-neutral-600">{gitcrawler.tagline}</p>
+            <p className="mt-1 text-sm text-neutral-600">{collab.tagline}</p>
           </div>
         </div>
       </div>

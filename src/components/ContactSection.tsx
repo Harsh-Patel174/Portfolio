@@ -153,7 +153,7 @@ export function ContactSection() {
               <span
                 className={`flex size-4 shrink-0 items-center justify-center rounded-sm border transition-colors ${
                   includeResume
-                    ? 'border-[#ffeb00] bg-[#ffeb00] text-[#0a0a0a]'
+                    ? 'border-[#f4f4f5] bg-[#f4f4f5] text-[#0a0a0a]'
                     : 'border-white/30 bg-transparent'
                 }`}
               >
@@ -167,8 +167,8 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={!canSubmit}
-              className={`mt-2 flex h-12 w-full items-center justify-center gap-2 rounded bg-[#ffeb00] px-4 font-tech text-xs text-[#0a0a0a] transition-opacity ${
-                canSubmit ? 'opacity-100 hover:opacity-90' : 'cursor-not-allowed opacity-45'
+              className={`mt-2 flex h-12 w-full items-center justify-center gap-2 rounded bg-[#f4f4f5] px-4 font-tech text-xs text-[#0a0a0a] transition-opacity ${
+                canSubmit ? 'opacity-100 hover:opacity-90' : 'cursor-not-allowed opacity-60'
               }`}
             >
               <span>{sending ? 'SENDING MESSAGE...' : 'SEND MESSAGE'}</span>

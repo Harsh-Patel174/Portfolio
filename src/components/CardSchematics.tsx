@@ -112,32 +112,39 @@ export function ProjectSchematic({
             </div>
           </div>
         )
-      case 'gitcrawler':
+      case 'collab':
         return (
           <div className="flex h-full w-full items-center justify-center p-2.5">
-            <div className="relative h-full w-full overflow-hidden rounded-lg border border-black/10 bg-white transition-transform duration-300 group-hover:scale-[1.03]">
+            <div className="relative h-full w-full overflow-hidden rounded-lg border border-black/10 bg-[#141414] transition-transform duration-300 group-hover:scale-[1.03]">
               <img
-                src="/images/gitcrawler-preview.png"
-                alt="GitCrawler GitHub profile explorer preview"
-                className="h-full w-full object-cover object-top"
+                src="/images/collab-preview.png"
+                alt="Collab workspace suite preview"
+                className="h-full w-full object-cover object-left-top"
+              />
+            </div>
+          </div>
+        )
+      case 'gtavi':
+        return (
+          <div className="flex h-full w-full items-center justify-center p-2.5">
+            <div className="relative h-full w-full overflow-hidden rounded-lg border border-black/10 bg-[#0a0a0a] transition-transform duration-300 group-hover:scale-[1.03]">
+              <img
+                src="/images/gtavi-preview.jpg"
+                alt="GTA VI Animated Landing preview"
+                className="h-full w-full object-cover object-center"
               />
             </div>
           </div>
         )
       default:
         return (
-          <div className="flex h-full w-full items-center justify-center p-3">
-            <div className="flex h-full w-full flex-col justify-between rounded-lg bg-white p-3 text-[#0a0a0a] transition-transform duration-300 group-hover:scale-[1.03]">
-              <div className="flex items-center justify-between">
-                <span className="font-ndot text-[10px]">03</span>
-                <span className="size-1.5 rounded-full bg-[#0a0a0a]" />
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="size-2.5 rounded-full bg-[#0a0a0a]" />
-                <span className="h-px flex-1 bg-neutral-300" />
-                <span className="size-2 rounded-full bg-[#d71921]" />
-              </div>
-              <span className="font-tech text-[8px] text-neutral-500">GITHUB REST</span>
+          <div className="flex h-full w-full items-center justify-center p-2.5">
+            <div className="relative h-full w-full overflow-hidden rounded-lg border border-black/10 bg-[#f4f6f9] transition-transform duration-300 group-hover:scale-[1.03]">
+              <img
+                src="/images/ping-chat/01-onboarding.png"
+                alt="Ping Chat preview"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
           </div>
         )
@@ -165,32 +172,6 @@ export function ProjectSchematic({
                 src="/images/aquapay-preview.png"
                 alt="AquaPay multi-wallet fintech dashboard UI"
                 className="block h-auto w-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )
-
-    case 'gitcrawler':
-      return (
-        <div className="flex h-full w-full items-center justify-center p-2 md:p-3">
-          <div className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-black/10 bg-white shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition-transform duration-500 ease-in-out group-hover:scale-[1.015]">
-            <div className="flex shrink-0 items-center justify-between border-b border-black/10 bg-[#fafafa] px-3 py-1.5">
-              <div className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[#d71921]" />
-                <span className="size-2 rounded-full bg-neutral-300" />
-                <span className="size-2 rounded-full bg-neutral-300" />
-              </div>
-              <span className="font-tech text-[9px] text-neutral-500">
-                GITCRAWLER // GITHUB REST EXPLORER
-              </span>
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-            </div>
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white">
-              <img
-                src="/images/gitcrawler-preview.png"
-                alt="GitCrawler live web app showing Harsh-Patel174 GitHub profile and repositories"
-                className="block h-full w-full object-cover object-top"
               />
             </div>
           </div>

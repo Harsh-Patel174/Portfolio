@@ -4,7 +4,7 @@ import { DisciplineSchematic } from './CardSchematics'
 import { DotChevronRight, DotClose } from './DotIcons'
 
 const APPLIED_BUILDS: Record<DisciplineItem['id'], string[]> = {
-  frontend: ['AquaPay', 'GitCrawler', 'Portfolio'],
+  frontend: ['AquaPay', 'Collab', 'Portfolio'],
   uiux: ['GTA VI Animated Landing', 'NixaFin Design System', 'Portfolio'],
   backend: ['Ping Chat', 'Collab', 'REST API Layer'],
 }

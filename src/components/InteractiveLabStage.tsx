@@ -86,7 +86,7 @@ const LAB_MODULES: LabModule[] = [
       { label: 'DATABASE', value: 'MONGODB' },
     ],
     repos: [
-      { label: 'GITCRAWLER', slug: 'GitCrawler' },
+      { label: 'COLLAB', slug: 'Collab' },
       { label: 'PING CHAT', slug: 'Ping' },
     ],
   },

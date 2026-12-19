@@ -18,7 +18,7 @@ export interface ProjectItem {
   liveUrl?: string
   context: string
   year: string
-  schematic: 'aquapay' | 'gitcrawler' | 'collab' | 'gtavi' | 'ping'
+  schematic: 'aquapay' | 'collab' | 'gtavi' | 'ping'
   gallery?: ProjectGalleryItem[]
 }
 
@@ -176,29 +176,8 @@ export const PROJECTS: ProjectItem[] = [
     schematic: 'aquapay',
   },
   {
-    id: 'gitcrawler',
-    code: 'BUILD ( 02 )',
-    title: 'GitCrawler',
-    shortLabel: 'GITCRAWLER',
-    category: 'FRONTEND & APIS',
-    tagline: 'Dynamic GitHub Profile & Repository Explorer',
-    summary:
-      'Lightweight developer utility integrating the GitHub REST API to search user handles in real time and render profile telemetry, follower ratios, and repository metadata.',
-    highlights: [
-      'Direct asynchronous integration with GitHub public REST endpoints.',
-      'Clean error handling for missing profiles and API rate conditions.',
-      'Fast vanilla JavaScript DOM rendering paired with structured CSS layout.',
-    ],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'GitHub API'],
-    repoUrl: 'https://github.com/Harsh-Patel174/GitCrawler',
-    liveUrl: 'https://harsh-patel174.github.io/GitCrawler/',
-    context: 'API Integration Tool',
-    year: '2026',
-    schematic: 'gitcrawler',
-  },
-  {
     id: 'collab',
-    code: 'BUILD ( 03 )',
+    code: 'BUILD ( 02 )',
     title: 'Collab',
     shortLabel: 'COLLAB',
     category: 'REACT SYSTEMS',
@@ -261,7 +240,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'gtavi-landing',
-    code: 'BUILD ( 04 )',
+    code: 'BUILD ( 03 )',
     title: 'GTA VI Animated Landing',
     shortLabel: 'GTA VI UI',
     category: 'UI / MOTION',
@@ -294,7 +273,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ping',
-    code: 'BUILD ( 05 )',
+    code: 'BUILD ( 04 )',
     title: 'Ping Chat',
     shortLabel: 'PING CHAT',
     category: 'REALTIME & NODE',
