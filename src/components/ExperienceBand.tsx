@@ -8,9 +8,9 @@ interface ExperienceBandProps {
 const EXPERIENCE_PILLARS = [
   {
     code: '01 // UI & SYSTEMS',
-    title: 'Frontend Interfaces',
+    title: 'Full-Stack Interfaces',
     description:
-      'Developing frontend interfaces and contributing to UI/UX design for web applications.',
+      'Developing end-to-end application interfaces and connected product flows across client and server.',
   },
   {
     code: '02 // BACKEND SYNC',
@@ -69,7 +69,7 @@ export function ExperienceBand({ onOpenResume }: ExperienceBandProps) {
                   ROLE
                 </p>
                 <p className="mt-1.5 font-sans text-[17px] leading-snug font-medium tracking-[-0.015em] text-[#0a0a0a]">
-                  Frontend &amp; UI/UX Intern
+                  Full-Stack Developer Intern
                 </p>
               </div>
 

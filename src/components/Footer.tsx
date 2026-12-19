@@ -35,7 +35,7 @@ export function Footer({
             {PROFILE.brandMark}
           </button>
           <p className="mt-2 max-w-[220px] text-xs leading-relaxed text-neutral-600">
-            Full-Stack MERN Developer &amp; UI/UX Designer Intern crafting motion-rich web products.
+            Full-Stack MERN Developer building end-to-end web applications and scalable APIs.
           </p>
         </div>
 

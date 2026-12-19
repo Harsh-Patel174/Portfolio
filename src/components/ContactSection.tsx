@@ -109,7 +109,7 @@ export function ContactSection() {
             Start a conversation
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-            Available for frontend engineering, UI/UX design, and full-stack product internships or roles.
+            Available for full-stack MERN development, backend &amp; REST API architecture, and product engineering roles.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-3 text-left">

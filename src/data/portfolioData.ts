@@ -37,7 +37,7 @@ export const PROFILE = {
   heroCode: 'HARSH N PATEL ( 01 )',
   name: 'Harsh N Patel',
   role: 'Full-Stack MERN Developer',
-  subRole: 'Frontend Developer & UI/UX Designer Intern',
+  subRole: 'Full-Stack Developer (MERN)',
   company: 'NixaFin',
   location: 'Vadodara, Gujarat, India',
   phone: '+91 6006059190',
@@ -54,13 +54,13 @@ export const PROFILE = {
   },
   experience: [
     {
-      role: 'Frontend Developer & UI/UX Designer Intern',
+      role: 'Full-Stack Developer Intern',
       company: 'NixaFin, Vadodara',
       period: 'October 2026 – Present',
       eyebrow: 'NIXAFIN · OCT 2026 – PRESENT',
       headline: 'Engineering responsive payment & product workflows at NixaFin.',
       description:
-        'BCA Honours student and Full-Stack MERN Developer contributing to production frontend development, UI/UX design systems, Tailwind CSS, Framer Motion, and REST API integration.',
+        'BCA Honours student and Full-Stack MERN Developer building end-to-end web applications with MongoDB, Express.js, React, Node.js, TypeScript, Tailwind CSS, Framer Motion, and REST APIs.',
       bullets: [
         'Developing frontend interfaces and contributing to UI/UX design for web applications.',
         'Integrating APIs and handling frontend requests and responses to communicate with backend services.',

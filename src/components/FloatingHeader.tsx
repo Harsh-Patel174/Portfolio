@@ -81,8 +81,8 @@ export function FloatingHeader({
 
   return (
     <header
-      className={`fixed left-0 right-0 top-2 z-50 px-2 transition-transform duration-300 ease-in-out ${
-        hidden ? '-translate-y-24' : 'translate-y-0'
+      className={`fixed left-0 right-0 z-50 px-2 transition-[top] duration-300 ease-in-out ${
+        hidden ? '-top-24' : 'top-2'
       }`}
     >
       <div className="mx-auto max-w-[45rem]">
@@ -175,19 +175,23 @@ export function FloatingHeader({
           </div>
         </div>
 
-        {/* Desktop Mega-Menu Dropdown with Smooth Unroll Animation */}
+        {/* Desktop Mega-Menu Dropdown with Smooth Unroll Animation (instant blur on frame 1) */}
         <div
           onMouseEnter={openMega}
           onMouseLeave={scheduleCloseMega}
           aria-hidden={!megaOpen}
-          className={`hidden origin-top transition-[grid-template-rows,opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid ${
+          className={`hidden transition-[grid-template-rows,margin,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid ${
             megaOpen
-              ? 'visible mt-2 translate-y-0 grid-rows-[1fr] opacity-100'
-              : 'invisible pointer-events-none mt-0 -translate-y-2 grid-rows-[0fr] opacity-0'
+              ? 'visible mt-2 grid-rows-[1fr]'
+              : 'invisible pointer-events-none mt-0 grid-rows-[0fr]'
           }`}
         >
-          <div className="min-h-0 overflow-hidden rounded-lg">
-            <div className="frost-white-80 rounded-lg p-5 text-[#0a0a0a]">
+          <div className="frost-white-80 min-h-0 overflow-hidden rounded-lg text-[#0a0a0a]">
+            <div
+              className={`p-5 transition-opacity duration-200 ${
+                megaOpen ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-ndot text-xs tracking-wider text-neutral-600">
                   FEATURED BUILDS
@@ -262,17 +266,17 @@ export function FloatingHeader({
           </div>
         </div>
 
-        {/* Mobile Full-Height Frosted Drawer with Smooth Dropdown & Stagger Animation */}
+        {/* Mobile Full-Height Frosted Drawer with Instant Blur & Staggered Content */}
         <div
           aria-hidden={!mobileMenuOpen}
-          className={`grid origin-top transition-[grid-template-rows,opacity,transform,visibility] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          className={`grid transition-[grid-template-rows,margin,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
             mobileMenuOpen
-              ? 'visible mt-2 translate-y-0 grid-rows-[1fr] opacity-100'
-              : 'invisible pointer-events-none mt-0 -translate-y-2 grid-rows-[0fr] opacity-0'
+              ? 'visible mt-2 grid-rows-[1fr]'
+              : 'invisible pointer-events-none mt-0 grid-rows-[0fr]'
           }`}
         >
-          <div className="min-h-0 overflow-hidden rounded-lg">
-            <div className="frost-white-80 flex h-[calc(100svh-4.5rem)] flex-col justify-between rounded-lg p-6 text-[#0a0a0a]">
+          <div className="frost-white-80 min-h-0 overflow-hidden rounded-lg text-[#0a0a0a]">
+            <div className="flex h-[calc(100svh-4.5rem)] flex-col justify-between p-6">
               <nav className="flex flex-col gap-5 pt-4">
                 {NAV_LINKS.map((item, idx) => (
                   <button

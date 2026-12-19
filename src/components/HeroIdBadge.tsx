@@ -362,7 +362,7 @@ export function HeroIdBadge() {
                     Harsh N Patel
                   </p>
                   <p className="mt-0.5 text-[10.5px] leading-[1.3] font-medium text-zinc-800">
-                    Full Stack Web Dev
+                    Full-Stack Developer
                   </p>
                   <p className="mt-0.5 font-ndot text-[9.5px] tracking-[0.08em] text-zinc-600 uppercase">
                     17-April - 2005

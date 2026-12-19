@@ -45,7 +45,7 @@ export function HeroSection({ onExploreWork, onOpenConnect }: HeroSectionProps) 
             data-gsap="hero-title"
             className="font-editorial max-w-[720px] text-[2.75rem] leading-[1.02] font-normal text-white sm:text-6xl lg:text-[4.5rem]"
           >
-            Frontend precision for modern <span className="italic text-white/85">web</span>{' '}
+            Full-stack precision for modern <span className="italic text-white/85">web</span>{' '}
             craft.
           </h1>
 
@@ -53,9 +53,9 @@ export function HeroSection({ onExploreWork, onOpenConnect }: HeroSectionProps) 
             data-gsap="hero-copy"
             className="mt-5 max-w-[540px] text-base leading-relaxed text-neutral-300 md:text-[17px]"
           >
-            Full-Stack MERN Developer &amp; UI/UX Designer Intern at{' '}
-            <span className="text-white">NixaFin</span>, building responsive interfaces with React,
-            TypeScript, Tailwind CSS, and Framer Motion.
+            Full-Stack MERN Developer Intern at{' '}
+            <span className="text-white">NixaFin</span>, building end-to-end web applications with
+            MongoDB, Express.js, React, Node.js, TypeScript, Tailwind CSS, and Framer Motion.
           </p>
 
           <div data-gsap="hero-ctas" className="mt-8 flex flex-wrap items-center gap-3">
