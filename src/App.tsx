@@ -10,6 +10,7 @@ import { FloatingHeader } from './components/FloatingHeader'
 import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
 import { InteractiveLabStage } from './components/InteractiveLabStage'
+import { LoadingScreen } from './components/LoadingScreen'
 import { ConnectModal, ProjectModal, ResumeModal } from './components/Modals'
 import { NothingScrollbar } from './components/NothingScrollbar'
 import { RealtimeShowcase } from './components/RealtimeShowcase'
@@ -23,6 +24,7 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [connectOpen, setConnectOpen] = useState(false)
+  const [booting, setBooting] = useState(true)
   const [showGrid, setShowGrid] = useState(true)
   const [soundEnabled, setSoundEnabled] = useState(() => {
     try {
@@ -147,10 +149,11 @@ export function App() {
 
   // Pause Lenis, lock html/body scroll, and prevent wheel chaining past modal boundaries
   const anyModalOpen = Boolean(selectedProject || resumeOpen || connectOpen)
+  const lockViewportScroll = anyModalOpen || booting
   useEffect(() => {
-    anyModalOpenRef.current = anyModalOpen
+    anyModalOpenRef.current = lockViewportScroll
     const lenis = lenisRef.current
-    if (!anyModalOpen) {
+    if (!lockViewportScroll) {
       document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
       document.body.style.paddingRight = ''
@@ -188,7 +191,7 @@ export function App() {
       document.body.style.paddingRight = ''
       lenis?.start()
     }
-  }, [anyModalOpen])
+  }, [lockViewportScroll])
 
   const scrollToSection = useCallback((id: string) => {
     const el = document.getElementById(id)
@@ -211,10 +214,18 @@ export function App() {
     })
   }, [])
 
+  const handleBootComplete = useCallback(() => {
+    setBooting(false)
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+  }, [])
+
   return (
     <div ref={rootRef} className="relative min-h-screen text-[#0a0a0a]">
+      {booting && <LoadingScreen onComplete={handleBootComplete} />}
       <ViewfinderCursor />
-      <NothingScrollbar hidden={anyModalOpen} />
+      <NothingScrollbar hidden={anyModalOpen || booting} />
       {/* Global architectural dot grid behind all content */}
       {showGrid && <div className="dot-grid-overlay" aria-hidden="true" />}
 
