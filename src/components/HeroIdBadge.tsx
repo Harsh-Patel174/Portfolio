@@ -381,7 +381,7 @@ export function HeroIdBadge() {
                     onClick={handleQrClick}
                     aria-label="Scan QR code to connect"
                     title="Hover or click to enlarge QR code"
-                    className="flex size-12 shrink-0 items-center justify-center rounded-[5px] border border-black/15 bg-white p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform duration-150 hover:scale-105 hover:border-[#d71921]"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-[5px] border border-black/15 bg-white p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform duration-150 hover:scale-105 hover:border-[#0a0a0a]"
                   >
                     <img
                       src="/images/id-qrcode.png"
