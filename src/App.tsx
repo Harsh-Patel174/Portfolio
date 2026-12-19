@@ -14,6 +14,7 @@ import { LoadingScreen } from './components/LoadingScreen'
 import { ConnectModal, ProjectModal, ResumeModal } from './components/Modals'
 import { NothingScrollbar } from './components/NothingScrollbar'
 import { RealtimeShowcase } from './components/RealtimeShowcase'
+import { ShareProfileSection } from './components/ShareableProfileCard'
 import { TelemetryStage } from './components/TelemetryStage'
 import { ViewfinderCursor } from './components/ViewfinderCursor'
 import type { ProjectItem } from './data/portfolioData'
@@ -105,7 +106,17 @@ export function App() {
     })
     lenisRef.current = lenis
 
-    const sectionIds = ['hero', 'experience', 'skills', 'work', 'realtime', 'lab', 'credentials', 'contact']
+    const sectionIds = [
+      'hero',
+      'experience',
+      'skills',
+      'work',
+      'realtime',
+      'lab',
+      'credentials',
+      'share-card',
+      'contact',
+    ]
     let lastScrollY = window.scrollY
 
     lenis.on('scroll', () => {
@@ -250,6 +261,7 @@ export function App() {
         <RealtimeShowcase onSelectProject={(proj) => setSelectedProject(proj)} />
         <InteractiveLabStage />
         <CredentialsSplit onOpenResume={() => setResumeOpen(true)} />
+        <ShareProfileSection onOpenResume={() => setResumeOpen(true)} />
         <ContactSection />
       </main>
 
