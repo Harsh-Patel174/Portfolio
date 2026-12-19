@@ -172,6 +172,16 @@ export function Footer({
                   GitHub
                 </a>
               </li>
+              <li>
+                <a
+                  href={PROFILE.xUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:opacity-60"
+                >
+                  X (Twitter)
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -200,6 +210,14 @@ export function Footer({
             className="hover:opacity-60"
           >
             LINKEDIN
+          </a>
+          <a
+            href={PROFILE.xUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:opacity-60"
+          >
+            X
           </a>
           <a
             href={getComposeEmailUrl()}

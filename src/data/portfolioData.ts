@@ -45,6 +45,7 @@ export const PROFILE = {
   githubHandle: 'Harsh-Patel174',
   githubUrl: 'https://github.com/Harsh-Patel174',
   linkedinUrl: 'https://www.linkedin.com/in/harsh-patel3/',
+  xUrl: 'https://x.com/HSP17205',
   websiteUrl: 'https://harsh-n-patel.onrender.com/',
   portraitUrl: '/images/harsh-portrait.jpg',
   education: {

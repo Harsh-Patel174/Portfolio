@@ -457,6 +457,15 @@ export function ConnectModal({ open, onClose, onOpenShareCard }: ConnectModalPro
             <DotExternalIcon size={14} />
           </a>
           <a
+            href={PROFILE.xUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-between rounded-lg bg-white px-4 py-3 font-tech text-xs text-[#0a0a0a] hover:bg-neutral-50"
+          >
+            <span>X / @HSP17205</span>
+            <DotExternalIcon size={14} />
+          </a>
+          <a
             href={getComposeEmailUrl()}
             target="_blank"
             rel="noreferrer"
