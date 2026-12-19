@@ -401,19 +401,31 @@ body::-webkit-scrollbar {
   }
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
 
+@media print {
   html,
-  body {
+  body,
+  #root,
+  #root > div {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
     background: #ffffff !important;
     color: #0a0a0a !important;
+  }
+
+  body {
+    padding: 10mm 14mm !important;
+  }
+
+  [data-modal-scroll="true"],
+  [data-modal-scroll="true"] * {
+    border: 0 !important;
+    box-shadow: none !important;
   }
 
   .dot-grid-overlay,
