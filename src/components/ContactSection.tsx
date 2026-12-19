@@ -120,7 +120,7 @@ export function ContactSection() {
               onChange={(e) => setName(e.target.value)}
               placeholder="YOUR NAME"
               aria-label="Your name"
-              className="h-12 w-full rounded bg-white/[0.1] px-4 font-tech text-xs text-white placeholder:text-neutral-400"
+              className="h-12 w-full rounded bg-white/[0.1] px-4 font-tech text-xs text-white placeholder:text-neutral-400 transition-colors focus:bg-white/[0.14] focus:outline-none focus-visible:outline-none"
             />
             <input
               type="email"
@@ -130,7 +130,7 @@ export function ContactSection() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="EMAIL ADDRESS"
               aria-label="Email address"
-              className="h-12 w-full rounded bg-white/[0.1] px-4 font-tech text-xs text-white placeholder:text-neutral-400"
+              className="h-12 w-full rounded bg-white/[0.1] px-4 font-tech text-xs text-white placeholder:text-neutral-400 transition-colors focus:bg-white/[0.14] focus:outline-none focus-visible:outline-none"
             />
             <textarea
               rows={3}
@@ -140,7 +140,7 @@ export function ContactSection() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="ROLE, PROJECT, OR BRIEF"
               aria-label="Message"
-              className="w-full resize-none rounded bg-white/[0.1] p-4 font-tech text-xs text-white placeholder:text-neutral-400"
+              className="w-full resize-none rounded bg-white/[0.1] p-4 font-tech text-xs text-white placeholder:text-neutral-400 transition-colors focus:bg-white/[0.14] focus:outline-none focus-visible:outline-none"
             />
 
             <label className="flex cursor-pointer items-center gap-3 py-1">

@@ -185,10 +185,20 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Universal yellow keyboard focus outline */
+/* Keyboard focus outline for interactive controls (excluding text inputs) */
 :focus-visible {
-  outline: 2px solid #ffeb00;
+  outline: 2px solid #d71921;
   outline-offset: 2px;
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 /* Nothing-style neutral charcoal text selection with pure white text */
