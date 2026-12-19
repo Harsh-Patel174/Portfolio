@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@theme {
+  --font-ndot: "Doto", "JetBrains Mono", monospace;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #efefef;
+  --color-surface-white: #ffffff;
+  --color-surface-dark: #0a0a0a;
+  --color-ink-black: #0a0a0a;
+  --color-ink-muted: #525252;
+  --color-accent-red: #d71921;
+  --color-accent-yellow: #ffeb00;
+}
+
+:root {
+  --cell-size: 113.4167px;
+  --header-space: 66px;
+  background-color: #efefef;
+  color: #0a0a0a;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #efefef;
+  color: #0a0a0a;
+  overflow-x: clip;
+}
+
+/* Global architectural dot grid positioned strictly behind page content */
+.dot-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: radial-gradient(circle, rgba(10, 10, 10, 0.28) 1px, transparent 1.5px);
+  background-size: var(--cell-size) var(--cell-size);
+  background-position: 24px 24px;
+}
+
+/* Frosted glass surfaces matching Nothing's navigation & video pills */
+.frost-white-80 {
+  background-color: rgba(242, 242, 242, 0.8);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.frost-white-intense {
+  background-color: rgba(245, 245, 245, 0.86);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.frost-dark-80 {
+  background-color: rgba(20, 20, 20, 0.78);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Signature Nothing :has() sibling dimming on hover */
+@media (hover: hover) {
+  .nav-dim-group:has(> :is(a, button):hover) > :is(a, button):not(:hover) {
+    opacity: 0.55;
+  }
+
+  .card-dim-group:has(> :is(a, button, div[data-card]):hover)
+    > :is(a, button, div[data-card]):not(:hover) {
+    opacity: 0.6;
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Typography helpers */
+.font-ndot {
+  font-family: var(--font-ndot);
+  font-weight: 800;
+  font-variation-settings: "ROND" 100;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Hide default OS cursor when custom viewfinder cursor is active on fine-pointer desktops */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Hide native root browser scrollbar on desktop since NothingScrollbar capsule handles viewport scroll */
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Minimal Nothing-inspired slim scrollbar for scrollable modals on desktop (> 1024px) */
+@supports selector(::-webkit-scrollbar) {
+  [data-modal-scroll="true"]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-thumb {
+    background: rgba(115, 115, 115, 0.45);
+    border-radius: 9999px;
+    transition: background-color 150ms ease;
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-thumb:hover {
+    background: rgba(23, 23, 23, 0.78);
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-thumb:active {
+    background: #d71921;
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  [data-modal-scroll="true"]::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  [data-modal-scroll="true"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(115, 115, 115, 0.55) transparent;
+  }
+}
+
+/* Hide scrollbars on phone & tablet viewports while preserving scrollability */
+@media (max-width: 1024px) {
+  html,
+  body,
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Universal yellow keyboard focus outline */
+:focus-visible {
+  outline: 2px solid #ffeb00;
+  outline-offset: 2px;
+}
+
+/* Nothing-style neutral charcoal text selection with pure white text */
+::selection {
+  background-color: #545454;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #545454;
+  color: #ffffff;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Hanging 3D ID Card Badge Straps & Clamp (Hero right column) */
+.id-strap-front {
+  position: absolute;
+  top: 48px;
+  left: calc(50% - 6px);
+  transform: translateX(-50%) rotate(-2.5deg) translateZ(20px);
+  width: 30px;
+  height: 104px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      rgba(0, 0, 0, 0.12) 1px,
+      rgba(0, 0, 0, 0.12) 2.5px
+    ),
+    linear-gradient(90deg, #1b1b1f 0%, #34343a 26%, #45454d 50%, #34343a 74%, #1b1b1f 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(0, 0, 0, 0.65);
+  border-radius: 14px 14px 6px 6px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 0 0;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.65),
+    inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.id-strap-front::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 8px;
+  left: 2px;
+  right: 2px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.1);
+  border-right: 1px dashed rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.id-strap-text {
+  font-family: var(--font-ndot);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.88);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.id-strap-stitch {
+  position: absolute;
+  top: 38px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.3);
+  opacity: 0.85;
+}
+
+.id-metal-clip {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 28px;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(255, 255, 255, 0.35) 22%,
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0.28) 82%,
+      rgba(0, 0, 0, 0.3) 100%
+    ),
+    linear-gradient(180deg, #f4f4f5 0%, #d4d4d8 22%, #71717a 52%, #a1a1aa 82%, #e4e4e7 100%);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.65),
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.id-metal-clip::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 5px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.id-metal-clip::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #52525b 0%, #18181b 70%, #09090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.85),
+    0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.id-hardware-card {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg) translateZ(14px);
+  width: 256px;
+  height: 344px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f4f4f5 0%, #e4e4e7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 0.75),
+    0 12px 28px -8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  z-index: 3;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.id-hardware-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.id-card-slot {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 10px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #0a0a0a;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+.id-portrait-mask {
+  position: relative;
+  z-index: 2;
+  width: 166px;
+  height: 190px;
+  clip-path: polygon(12% 0%, 88% 0%, 100% 34%, 92% 76%, 14% 96%, 0% 62%);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+  }
+
+  .dot-grid-overlay,
+  header,
+  main,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
