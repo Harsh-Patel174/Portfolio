@@ -125,7 +125,7 @@ export function HeroIdBadge() {
 
   const qrCardMarkup = (showClose: boolean) => (
     <div
-      className="relative w-[320px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/15 bg-[#111113] p-4 text-white shadow-[0_28px_70px_rgba(0,0,0,0.85)]"
+      className="relative w-[348px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/15 bg-[#111113] p-4 text-white shadow-[0_28px_70px_rgba(0,0,0,0.85)]"
       style={{
         backgroundImage:
           'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
@@ -134,15 +134,17 @@ export function HeroIdBadge() {
     >
       {/* Top Row */}
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1">
-          <span className="size-2 rounded-full bg-[#d71921]" aria-hidden="true" />
+        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3 py-1">
+          <span className="size-2 shrink-0 rounded-full bg-[#d71921]" aria-hidden="true" />
           <span className="font-tech text-[10px] tracking-wider text-white">
             QUICK CONNECT // 01
           </span>
         </span>
 
-        <div className="flex items-center gap-2">
-          <span className="font-ndot text-xs tracking-wider text-white/75">HARSH ( P )</span>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="whitespace-nowrap font-ndot text-xs tracking-wider text-white/75">
+            HARSH ( P )
+          </span>
           {showClose && (
             <button
               type="button"
@@ -187,15 +189,15 @@ export function HeroIdBadge() {
       {/* Bottom Row */}
       <div className="mt-4 flex items-end justify-between gap-3">
         <div>
-          <p className="font-editorial text-[26px] leading-none font-normal text-white">
+          <p className="whitespace-nowrap font-editorial text-[26px] leading-none font-normal text-white">
             Scan to <span className="italic">connect.</span>
           </p>
-          <p className="mt-1.5 font-tech text-[10px] tracking-wider text-neutral-400">
-            HARSH N PATEL • PORTFOLIO
+          <p className="mt-1.5 whitespace-nowrap font-tech text-[10px] tracking-wider text-neutral-400">
+            HARSH N PATEL
           </p>
         </div>
 
-        <span className="shrink-0 rounded border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-tech text-[10px] text-neutral-300">
+        <span className="shrink-0 whitespace-nowrap rounded border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-tech text-[10px] text-neutral-300">
           22.31° N, 73.18° E
         </span>
       </div>
@@ -367,25 +369,30 @@ export function HeroIdBadge() {
                   </p>
                 </div>
 
-                {/* Interactive QR Trigger */}
-                <button
-                  ref={qrBtnRef}
-                  type="button"
-                  onMouseEnter={handleQrEnter}
-                  onMouseLeave={handleQrLeave}
-                  onFocus={handleQrEnter}
-                  onBlur={handleQrLeave}
-                  onClick={handleQrClick}
-                  aria-label="Scan QR code to connect"
-                  title="Hover or click to enlarge QR code"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-[5px] border border-black/15 bg-white p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform duration-150 hover:scale-105 hover:border-[#d71921]"
-                >
-                  <img
-                    src="/images/id-qrcode.png"
-                    alt="Scan QR code"
-                    className="h-full w-full object-contain"
-                  />
-                </button>
+                {/* Interactive QR Trigger + Scan Label */}
+                <div className="flex shrink-0 flex-col items-center gap-1">
+                  <button
+                    ref={qrBtnRef}
+                    type="button"
+                    onMouseEnter={handleQrEnter}
+                    onMouseLeave={handleQrLeave}
+                    onFocus={handleQrEnter}
+                    onBlur={handleQrLeave}
+                    onClick={handleQrClick}
+                    aria-label="Scan QR code to connect"
+                    title="Hover or click to enlarge QR code"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-[5px] border border-black/15 bg-white p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform duration-150 hover:scale-105 hover:border-[#d71921]"
+                  >
+                    <img
+                      src="/images/id-qrcode.png"
+                      alt="Scan QR code"
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                  <span className="font-ndot text-[8.5px] leading-none tracking-[0.14em] text-zinc-600 uppercase">
+                    SCAN
+                  </span>
+                </div>
               </div>
             </div>
           </div>

@@ -11,45 +11,85 @@ import {
   DotVolumeOnIcon,
 } from './DotIcons'
 
-const LAB_MODULES = [
+interface LabModule {
+  index: string
+  tab: string
+  shortStack: string
+  eyebrow: string
+  title: string
+  detail: string
+  pipeline: { step: string; node: string; note: string }[]
+  metrics: { label: string; value: string }[]
+  repos: { label: string; slug: string }[]
+}
+
+const LAB_MODULES: LabModule[] = [
   {
     index: '01',
     tab: 'ARCHITECTURE',
+    shortStack: 'REACT · TS',
     eyebrow: 'MODULE 01 // COMPONENT SYSTEMS',
     title: 'Modular React & strict TypeScript.',
     detail:
       'Composable UI primitives, predictable state management, and reusable design tokens built for scale across fintech dashboards and team workspaces.',
+    pipeline: [
+      { step: '01', node: 'PRIMITIVES', note: 'Headless UI' },
+      { step: '02', node: 'DESIGN TOKENS', note: '12-Col Grid' },
+      { step: '03', node: 'STRICT TS', note: 'Typed Contracts' },
+    ],
     metrics: [
       { label: 'RUNTIME', value: 'REACT 19' },
       { label: 'TYPING', value: 'STRICT TS' },
     ],
-    repos: ['Aquapay', 'Collab', 'EMS-Employee-Management-System-'],
+    repos: [
+      { label: 'AQUAPAY', slug: 'Aquapay' },
+      { label: 'COLLAB', slug: 'Collab' },
+      { label: 'EMS SYSTEM', slug: 'EMS-Employee-Management-System-' },
+    ],
   },
   {
     index: '02',
     tab: 'MOTION & UI',
+    shortStack: '60FPS · TOKENS',
     eyebrow: 'MODULE 02 // KINETIC INTERACTION',
     title: 'Tailwind CSS, Framer Motion & GSAP.',
     detail:
       'Architectural 12-column Tailwind CSS layouts paired with Framer Motion micro-interactions, GSAP ScrollTrigger timelines, and responsive surfaces.',
+    pipeline: [
+      { step: '01', node: 'LENIS SMOOTH', note: 'Inertia Scroll' },
+      { step: '02', node: 'GSAP TIMELINE', note: 'ScrollTrigger' },
+      { step: '03', node: 'FRAMER MOTION', note: 'Spring States' },
+    ],
     metrics: [
       { label: 'STYLING', value: 'TAILWIND CSS' },
       { label: 'MOTION', value: 'FRAMER + GSAP' },
     ],
-    repos: ['GTAVI-landing-page', 'Harsh-Patel174'],
+    repos: [
+      { label: 'GTAVI LANDING', slug: 'GTAVI-landing-page' },
+      { label: 'HARSH-PATEL174', slug: 'Harsh-Patel174' },
+    ],
   },
   {
     index: '03',
     tab: 'MERN & APIS',
+    shortStack: 'NODE · SCHEMA',
     eyebrow: 'MODULE 03 // FULL-STACK ARCHITECTURE',
     title: 'MERN stack & clean REST contracts.',
     detail:
       'End-to-end MongoDB, Express.js, React, and Node.js applications with structured request/response lifecycles and resilient fallback states.',
+    pipeline: [
+      { step: '01', node: 'REACT CLIENT', note: 'Fetch & Cache' },
+      { step: '02', node: 'EXPRESS REST', note: 'Node.js API' },
+      { step: '03', node: 'MONGODB', note: 'Schema Layer' },
+    ],
     metrics: [
       { label: 'STACK', value: 'MERN' },
       { label: 'DATABASE', value: 'MONGODB' },
     ],
-    repos: ['GitCrawler', 'Ping'],
+    repos: [
+      { label: 'GITCRAWLER', slug: 'GitCrawler' },
+      { label: 'PING CHAT', slug: 'Ping' },
+    ],
   },
 ]
 
@@ -104,32 +144,67 @@ export function InteractiveLabStage() {
     <section id="lab" className="mt-24 px-2 md:mt-36">
       <div
         data-gsap="stage"
-        className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-lg bg-[#0d0d0d] p-5 text-white md:aspect-video lg:p-10"
+        className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c] p-5 text-white md:p-8 lg:p-11"
       >
-        {/* Background interactive dot matrix */}
+        {/* Subtle Dot-Matrix Canvas */}
         <div
           data-gsap="parallax-dots"
           className="pointer-events-none absolute inset-0 transition-opacity duration-500"
           style={{
-            opacity: musicPlaying ? 0.36 : 0.2,
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.45) 1px, transparent 1px)',
+            opacity: musicPlaying ? 0.34 : 0.18,
+            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.42) 1px, transparent 1px)',
             backgroundSize: gridDensity === 'fine' ? '22px 22px' : '44px 44px',
           }}
         />
+        <div className="pointer-events-none absolute -top-28 right-10 size-[380px] rounded-full bg-white/[0.03] blur-3xl" />
 
-        {/* Top Bar: Frosted Ambient Music Player Pill + Track Label */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+        {/* Top Telemetry & Soundtrack Header Strip */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="frost-white-intense flex h-12 w-full max-w-[18.5rem] items-center gap-2.5 rounded-lg px-3.5 text-[#0a0a0a]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5">
+              <span
+                className="size-2 rounded-full bg-[#d71921] animate-pulse-dot"
+                aria-hidden="true"
+              />
+              <span className="font-mono text-[11px] tracking-[0.08em] text-white uppercase">
+                SYSTEMS &amp; CRAFT
+              </span>
+            </span>
+
+            <span className="font-mono text-[11px] tracking-[0.08em] text-neutral-400 uppercase">
+              ENGINEERING LAB // {PROFILE.githubHandle.toUpperCase()}
+            </span>
+          </div>
+
+          {/* Ambient Soundtrack Hardware Capsule */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] tracking-[0.06em] text-white/80 uppercase">
+              <span
+                className={`size-1.5 rounded-full ${
+                  musicPlaying && !musicMuted
+                    ? 'bg-[#d71921] animate-pulse-dot'
+                    : 'bg-white/35'
+                }`}
+              />
+              <span>
+                {musicPlaying
+                  ? musicMuted
+                    ? 'GLYPH 01 · MUTED'
+                    : 'PLAYING · GLYPH 01'
+                  : 'SOUNDTRACK · GLYPH 01'}
+              </span>
+            </div>
+
+            <div className="frost-white-intense flex h-10 w-[14.5rem] items-center gap-2 rounded-full px-3 text-[#0a0a0a]">
               <button
                 type="button"
                 onClick={toggleMusicPlay}
                 aria-label={musicPlaying ? 'Pause ambient music' : 'Play ambient music'}
                 aria-pressed={musicPlaying}
                 title={musicPlaying ? 'Pause Track' : 'Play Track'}
-                className="flex size-7 items-center justify-center rounded transition-opacity hover:opacity-65"
+                className="flex size-7 items-center justify-center rounded-full transition-opacity hover:opacity-65"
               >
-                {musicPlaying ? <DotPauseIcon size={16} /> : <DotPlayIcon size={16} />}
+                {musicPlaying ? <DotPauseIcon size={15} /> : <DotPlayIcon size={15} />}
               </button>
 
               <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-black/20">
@@ -145,9 +220,9 @@ export function InteractiveLabStage() {
                 aria-label={musicMuted ? 'Unmute ambient music' : 'Mute ambient music'}
                 aria-pressed={musicMuted}
                 title={musicMuted ? 'Unmute Music' : 'Mute Music'}
-                className="flex size-7 items-center justify-center rounded transition-opacity hover:opacity-65"
+                className="flex size-7 items-center justify-center rounded-full transition-opacity hover:opacity-65"
               >
-                {musicMuted ? <DotVolumeOffIcon size={16} /> : <DotVolumeOnIcon size={16} />}
+                {musicMuted ? <DotVolumeOffIcon size={15} /> : <DotVolumeOnIcon size={15} />}
               </button>
 
               <button
@@ -155,129 +230,202 @@ export function InteractiveLabStage() {
                 onClick={() => setGridDensity((d) => (d === 'fine' ? 'coarse' : 'fine'))}
                 aria-label="Toggle dot matrix grid density"
                 title="Toggle dot matrix density"
-                className="flex size-7 items-center justify-center rounded transition-opacity hover:opacity-65"
+                className="flex size-7 items-center justify-center rounded-full transition-opacity hover:opacity-65"
               >
-                <DotGridToggleIcon size={16} />
+                <DotGridToggleIcon size={15} />
               </button>
             </div>
-
-            <div className="flex items-center gap-2 rounded border border-white/15 bg-white/[0.04] px-3 py-1.5 font-tech text-[10px] text-white/85">
-              <span
-                className={`size-1.5 rounded-full ${
-                  musicPlaying && !musicMuted
-                    ? 'bg-[#d71921] animate-pulse-dot'
-                    : 'bg-white/40'
-                }`}
-              />
-              <span>
-                {musicPlaying
-                  ? musicMuted
-                    ? 'GLYPH 01 // MUTED'
-                    : 'PLAYING // GLYPH 01 (AMBIENT)'
-                  : 'SOUNDTRACK // PLAY GLYPH 01'}
-              </span>
-            </div>
           </div>
-
-          <span className="font-ndot text-xs tracking-wider text-white/80">
-            ENGINEERING LAB // {PROFILE.githubHandle.toUpperCase()}
-          </span>
         </div>
 
-        {/* Center 12-Col Editorial + Architecture Showcase */}
-        <div className="relative z-10 my-8 grid grid-cols-1 items-center gap-8 md:my-auto md:grid-cols-12">
-          {/* Left Narrative & Module Selector */}
-          <div className="md:col-span-5">
-            <p className="font-tech text-[11px] text-[#ffeb00]">SYSTEMS &amp; CRAFT</p>
-            <h3 className="mt-2 font-editorial text-3xl leading-[1.08] font-normal text-white md:text-4xl lg:text-[2.75rem]">
-              How I engineer fast, responsive web interfaces.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-              Cycle through the core engineering pillars behind my NixaFin internship builds and open-source GitHub repositories.
-            </p>
+        {/* Center 12-Col Split: Editorial Narrative + Hardware Selector | Spec Console */}
+        <div className="relative z-10 my-8 grid grid-cols-1 items-start gap-8 lg:my-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Narrative & Tactile Vertical Selector Switches (5 cols) */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <h3 className="font-editorial text-[2.2rem] leading-[1.04] font-normal text-white sm:text-[2.75rem] lg:text-[3.05rem]">
+                How I engineer fast, responsive{' '}
+                <span className="italic text-white/90">web interfaces.</span>
+              </h3>
+              <p className="mt-4 max-w-[440px] text-[15px] leading-relaxed text-neutral-400">
+                Cycle through the core engineering pillars behind my NixaFin internship builds and
+                open-source GitHub repositories.
+              </p>
+            </div>
 
-            {/* Module Switcher Pills */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            {/* Vertical Hardware Selector Keys */}
+            <div
+              role="tablist"
+              aria-label="Engineering pillars"
+              className="mt-8 flex flex-col gap-2.5"
+            >
               {LAB_MODULES.map((mod, idx) => {
                 const isActive = idx === activeIndex
                 return (
                   <button
                     key={mod.index}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
-                    className={`inline-flex items-center gap-1.5 rounded px-3 py-2 font-tech text-[10px] transition-colors ${
+                    className={`group flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all duration-200 ${
                       isActive
-                        ? 'bg-white text-[#0a0a0a]'
-                        : 'border border-white/15 bg-white/[0.04] text-white/80 hover:bg-white/10'
+                        ? 'border-white bg-[#f4f4f5] text-[#0a0a0a] shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                        : 'border-white/10 bg-white/[0.03] text-white/80 hover:border-white/25 hover:bg-white/[0.06]'
                     }`}
                   >
-                    <span>{mod.index}</span>
-                    <span>{mod.tab}</span>
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={`font-mono text-xs tracking-[0.06em] ${
+                          isActive ? 'text-neutral-500' : 'text-neutral-500'
+                        }`}
+                      >
+                        {mod.index}
+                      </span>
+                      <span className="font-mono text-[13px] font-medium tracking-[0.05em] uppercase">
+                        {mod.tab}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`font-mono text-[11px] tracking-[0.06em] uppercase ${
+                          isActive ? 'text-neutral-600' : 'text-neutral-500'
+                        }`}
+                      >
+                        {mod.shortStack}
+                      </span>
+                      <span
+                        className={`size-2 rounded-full transition-colors ${
+                          isActive ? 'bg-[#d71921]' : 'bg-white/20 group-hover:bg-white/40'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </button>
                 )
               })}
             </div>
           </div>
 
-          {/* Right Live Module Specification & Verified GitHub Card */}
-          <div className="space-y-3 md:col-span-7">
-            {/* Active Pillar Detail Card */}
-            <div className="rounded-lg border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-ndot text-xs tracking-wider text-white/75">
+          {/* Right Architecture Console & Verified GitHub Strip (7 cols) */}
+          <div className="space-y-4 lg:col-span-7">
+            <div
+              role="tabpanel"
+              aria-label={current.title}
+              className="rounded-2xl border border-white/12 bg-[#121215]/95 p-5 backdrop-blur-md sm:p-6"
+            >
+              {/* Console Top Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-white/12 pb-4">
+                <span className="font-mono text-[11px] tracking-[0.08em] text-neutral-400 uppercase">
                   {current.eyebrow}
                 </span>
-                <span className="size-2 rounded-sm bg-[#d71921]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/50 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-neutral-300 uppercase">
+                  <span>ACTIVE</span>
+                  <span className="size-1.5 rounded-full bg-[#d71921] animate-pulse-dot" />
+                </span>
               </div>
 
-              <h4 className="mt-2 font-editorial text-2xl text-white md:text-[1.85rem]">
-                {current.title}
-              </h4>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-300">{current.detail}</p>
+              {/* Pillar Heading & Detail */}
+              <div className="mt-5">
+                <h4 className="font-editorial text-2xl leading-tight text-white sm:text-[1.95rem]">
+                  {current.title}
+                </h4>
+                <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">{current.detail}</p>
+              </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {current.metrics.map((m) => (
-                  <div key={m.label} className="rounded bg-black/50 px-3 py-2.5">
-                    <p className="font-tech text-[9px] text-neutral-400">{m.label}</p>
-                    <p className="mt-1 font-tech text-xs text-white">{m.value}</p>
+              {/* Interactive 3-Node Architecture Flow */}
+              <div className="mt-5 grid grid-cols-1 gap-2 rounded-xl border border-white/10 bg-black/45 p-3 sm:grid-cols-3">
+                {current.pipeline.map((node, nodeIdx) => (
+                  <div
+                    key={node.step}
+                    className="relative flex items-center justify-between rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 sm:flex-col sm:items-start sm:gap-1"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-neutral-500">{node.step}</span>
+                      <span className="font-mono text-[11px] font-medium tracking-[0.05em] text-white uppercase">
+                        {node.node}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`size-1.5 rounded-full ${
+                          nodeIdx === current.pipeline.length - 1 ? 'bg-[#d71921]' : 'bg-white/35'
+                        }`}
+                      />
+                      <span className="font-sans text-[11px] text-neutral-400">{node.note}</span>
+                    </div>
                   </div>
                 ))}
-                <div className="col-span-2 rounded bg-black/50 px-3 py-2.5 sm:col-span-1">
-                  <p className="font-tech text-[9px] text-neutral-400">STAGE</p>
-                  <p className="mt-1 font-ndot text-xs text-[#ffeb00]">
-                    {current.index} / 0{LAB_MODULES.length}
+              </div>
+
+              {/* 3-Column Spec Telemetry Cells */}
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {current.metrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="rounded-xl border border-white/10 bg-black/50 px-3.5 py-3"
+                  >
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-neutral-500 uppercase">
+                      {m.label}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[13px] font-medium tracking-[0.04em] text-white uppercase">
+                      {m.value}
+                    </p>
+                  </div>
+                ))}
+
+                <div className="col-span-2 rounded-xl border border-white/10 bg-black/50 px-3.5 py-3 sm:col-span-1">
+                  <p className="font-mono text-[10px] tracking-[0.08em] text-neutral-500 uppercase">
+                    STAGE
+                  </p>
+                  <p className="mt-1.5 flex items-center gap-2 font-ndot text-sm tracking-wider text-white">
+                    <span>
+                      {current.index} / 0{LAB_MODULES.length}
+                    </span>
+                    <span className="size-1.5 rounded-full bg-[#d71921]" aria-hidden="true" />
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-                <span className="font-tech text-[9px] text-neutral-400">RELATED REPOS:</span>
-                {current.repos.map((repo) => (
-                  <a
-                    key={repo}
-                    href={`${PROFILE.githubUrl}/${repo}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded bg-white/10 px-2.5 py-1 font-tech text-[10px] text-white transition-colors hover:bg-white/20"
-                  >
-                    <span>{repo}</span>
-                    <DotExternalIcon size={11} />
-                  </a>
-                ))}
+              {/* Related Repositories & Build Verification Footer */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-white/12 pt-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[10px] tracking-[0.08em] text-neutral-500 uppercase">
+                    REPOS:
+                  </span>
+                  {current.repos.map((repo) => (
+                    <a
+                      key={repo.slug}
+                      href={`${PROFILE.githubUrl}/${repo.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] tracking-[0.04em] text-white/90 transition-colors hover:border-white/30 hover:bg-white/15"
+                    >
+                      <span>{repo.label}</span>
+                      <DotExternalIcon size={11} />
+                    </a>
+                  ))}
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-emerald-400 uppercase">
+                  <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span>BUILD: PASSING</span>
+                </span>
               </div>
             </div>
 
-            {/* Verified GitHub Profile Strip */}
-            <div className="flex flex-col justify-between gap-4 rounded-lg border border-white/10 bg-black/60 p-4 sm:flex-row sm:items-center">
+            {/* Verified GitHub Profile Identity Strip */}
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/12 bg-black/55 p-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3.5">
                 <img
                   src={PROFILE.portraitUrl}
                   alt={PROFILE.name}
-                  className="size-11 rounded-lg object-cover object-top ring-1 ring-white/20"
+                  className="size-11 rounded-xl object-cover object-top ring-1 ring-white/20"
                 />
                 <div>
-                  <p className="font-editorial text-lg text-white">{PROFILE.name}</p>
-                  <p className="font-tech text-[10px] text-neutral-400">
+                  <p className="font-editorial text-xl leading-none text-white">{PROFILE.name}</p>
+                  <p className="mt-1.5 font-mono text-[11px] tracking-[0.05em] text-neutral-400 uppercase">
                     @{PROFILE.githubHandle} · 15 PUBLIC REPOS · NIXAFIN INTERN
                   </p>
                 </div>
@@ -287,7 +435,7 @@ export function InteractiveLabStage() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded bg-white px-4 font-tech text-[11px] text-[#0a0a0a] transition-opacity hover:opacity-85"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#f4f4f5] px-4 font-mono text-[11px] font-medium tracking-[0.06em] text-[#0a0a0a] uppercase transition-opacity hover:opacity-85"
               >
                 <span>GITHUB PROFILE</span>
                 <DotChevronRight size={14} />
@@ -296,10 +444,10 @@ export function InteractiveLabStage() {
           </div>
         </div>
 
-        {/* Bottom Status Strip */}
-        <div className="relative z-10 flex items-center justify-between font-tech text-[10px] text-white/50">
+        {/* Bottom Hardware Telemetry Strip */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[10px] tracking-[0.08em] text-white/50 uppercase">
           <span>AUDIO: {musicPlaying ? (musicMuted ? 'MUTED' : 'SYNTH ACTIVE') : 'READY'}</span>
-          <span>MATRIX: {gridDensity.toUpperCase()}</span>
+          <span>MATRIX: {gridDensity.toUpperCase()} · STACK: MERN · TAILWIND · FRAMER</span>
         </div>
       </div>
     </section>
