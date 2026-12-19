@@ -11,10 +11,9 @@ import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
 import { InteractiveLabStage } from './components/InteractiveLabStage'
 import { LoadingScreen } from './components/LoadingScreen'
-import { ConnectModal, ProjectModal, ResumeModal } from './components/Modals'
+import { ConnectModal, ProjectModal, ResumeModal, ShareCardModal } from './components/Modals'
 import { NothingScrollbar } from './components/NothingScrollbar'
 import { RealtimeShowcase } from './components/RealtimeShowcase'
-import { ShareProfileSection } from './components/ShareableProfileCard'
 import { TelemetryStage } from './components/TelemetryStage'
 import { ViewfinderCursor } from './components/ViewfinderCursor'
 import type { ProjectItem } from './data/portfolioData'
@@ -25,6 +24,7 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [connectOpen, setConnectOpen] = useState(false)
+  const [shareCardOpen, setShareCardOpen] = useState(false)
   const [booting, setBooting] = useState(true)
   const [showGrid, setShowGrid] = useState(true)
   const [soundEnabled, setSoundEnabled] = useState(() => {
@@ -114,7 +114,6 @@ export function App() {
       'realtime',
       'lab',
       'credentials',
-      'share-card',
       'contact',
     ]
     let lastScrollY = window.scrollY
@@ -159,7 +158,7 @@ export function App() {
   }, [])
 
   // Pause Lenis, lock html/body scroll, and prevent wheel chaining past modal boundaries
-  const anyModalOpen = Boolean(selectedProject || resumeOpen || connectOpen)
+  const anyModalOpen = Boolean(selectedProject || resumeOpen || connectOpen || shareCardOpen)
   const lockViewportScroll = anyModalOpen || booting
   useEffect(() => {
     anyModalOpenRef.current = lockViewportScroll
@@ -261,7 +260,6 @@ export function App() {
         <RealtimeShowcase onSelectProject={(proj) => setSelectedProject(proj)} />
         <InteractiveLabStage />
         <CredentialsSplit onOpenResume={() => setResumeOpen(true)} />
-        <ShareProfileSection onOpenResume={() => setResumeOpen(true)} />
         <ContactSection />
       </main>
 
@@ -281,7 +279,12 @@ export function App() {
         onClose={() => setSelectedProject(null)}
       />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-      <ConnectModal open={connectOpen} onClose={() => setConnectOpen(false)} />
+      <ConnectModal
+        open={connectOpen}
+        onClose={() => setConnectOpen(false)}
+        onOpenShareCard={() => setShareCardOpen(true)}
+      />
+      <ShareCardModal open={shareCardOpen} onClose={() => setShareCardOpen(false)} />
     </div>
   )
 }

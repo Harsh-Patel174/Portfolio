@@ -6,13 +6,8 @@ import {
   generateProfileCardJpgBlob,
   triggerJpgDownload,
 } from '../utils/exportProfileCardJpg'
-import { DotChevronRight, DotExternalIcon } from './DotIcons'
 
 const CARD_STACK = ['REACT', 'NODE.JS', 'MONGODB', 'TAILWIND', 'FRAMER MOTION']
-
-interface ShareProfileSectionProps {
-  onOpenResume: () => void
-}
 
 export function ShareableProfileCard() {
   const [copiedUrl, setCopiedUrl] = useState(false)
@@ -284,74 +279,5 @@ export function ShareableProfileCard() {
         </div>
       </div>
     </div>
-  )
-}
-
-export function ShareProfileSection({ onOpenResume }: ShareProfileSectionProps) {
-  return (
-    <section
-      id="share-card"
-      className="relative w-full overflow-hidden border-t border-black/[0.06] bg-[#efefef] py-16 text-[#0a0a0a] md:py-24"
-    >
-      <div className="mx-auto max-w-[1320px] px-4 lg:px-8">
-        {/* Top Metadata Strip */}
-        <div
-          data-gsap="reveal"
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-5"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            <span className="size-2 rounded-full bg-[#d71921]" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#0a0a0a] uppercase">
-              SHAREABLE PROFILE CARD
-            </span>
-          </span>
-
-          <span className="font-mono text-[11px] tracking-[0.08em] text-neutral-500 uppercase">
-            ID // HNP-01 · PORTABLE SPEC
-          </span>
-        </div>
-
-        {/* 12-Col Asymmetric Showcase */}
-        <div className="mt-8 grid grid-cols-1 items-center gap-10 md:mt-10 md:grid-cols-12">
-          <div data-gsap="reveal" className="md:col-span-6 lg:col-span-5">
-            <h2 className="font-editorial text-4xl leading-[1.06] font-normal text-[#0a0a0a] sm:text-[2.75rem] lg:text-[3.1rem]">
-              Carry the portfolio in one <span className="italic">shareable card.</span>
-            </h2>
-            <p className="mt-4 max-w-[440px] font-sans text-[15px] leading-relaxed text-neutral-600">
-              Built for quick sharing with hiring managers and engineering teams—scan the QR code,
-              copy the live URL, or share, copy, and download this card as a high-res image.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={PROFILE.websiteUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#0a0a0a] px-5 font-mono text-xs font-medium tracking-[0.06em] text-white uppercase transition-opacity hover:opacity-85"
-              >
-                <span>OPEN LIVE SITE</span>
-                <DotExternalIcon size={13} />
-              </a>
-
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-black/15 bg-white px-5 font-mono text-xs font-medium tracking-[0.06em] text-[#0a0a0a] uppercase transition-colors hover:border-black/35"
-              >
-                <span>RESUME SPEC</span>
-                <DotChevronRight size={14} />
-              </button>
-            </div>
-          </div>
-
-          <div
-            data-gsap="reveal"
-            className="flex justify-center md:col-span-6 md:justify-end lg:col-span-7"
-          >
-            <ShareableProfileCard />
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }

@@ -44,7 +44,6 @@ const LAB_MODULES: LabModule[] = [
     repos: [
       { label: 'AQUAPAY', slug: 'Aquapay' },
       { label: 'COLLAB', slug: 'Collab' },
-      { label: 'EMS SYSTEM', slug: 'EMS-Employee-Management-System-' },
     ],
   },
   {

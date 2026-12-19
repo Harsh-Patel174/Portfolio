@@ -7,9 +7,9 @@ interface RealtimeShowcaseProps {
 }
 
 export function RealtimeShowcase({ onSelectProject }: RealtimeShowcaseProps) {
-  const collab = PROJECTS[3]
-  const gtavi = PROJECTS[4]
-  const ping = PROJECTS[5]
+  const collab = PROJECTS.find((p) => p.id === 'collab') ?? PROJECTS[0]
+  const gtavi = PROJECTS.find((p) => p.id === 'gtavi-landing') ?? PROJECTS[0]
+  const ping = PROJECTS.find((p) => p.id === 'ping') ?? PROJECTS[0]
 
   const renderShowcaseCard = (project: ProjectItem, wide = false) => (
     <div

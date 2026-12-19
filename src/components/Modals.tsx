@@ -8,6 +8,7 @@ import {
 } from '../data/portfolioData'
 import { ProjectSchematic } from './CardSchematics'
 import { DotChevronRight, DotClose, DotExternalIcon } from './DotIcons'
+import { ShareableProfileCard } from './ShareableProfileCard'
 
 interface ProjectModalProps {
   project: ProjectItem | null
@@ -304,7 +305,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div>
             <p className="font-tech text-[11px] text-neutral-500">KEY PROJECTS</p>
             <div className="mt-2 space-y-2 print:mt-1 print:space-y-1.5">
-              {PROJECTS.filter((p) => p.id === 'aquapay' || p.id === 'ems' || p.id === 'collab').map(
+              {PROJECTS.filter((p) => p.id === 'aquapay' || p.id === 'collab' || p.id === 'ping').map(
                 (proj) => (
                 <div
                   key={proj.id}
@@ -378,9 +379,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 interface ConnectModalProps {
   open: boolean
   onClose: () => void
+  onOpenShareCard: () => void
 }
 
-export function ConnectModal({ open, onClose }: ConnectModalProps) {
+export function ConnectModal({ open, onClose, onOpenShareCard }: ConnectModalProps) {
   const [copiedField, setCopiedField] = useState<string | null>(null)
 
   useEffect(() => {
@@ -471,7 +473,70 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
             <span>{copiedField === 'phone' ? 'COPIED PHONE!' : PROFILE.phone}</span>
             <DotChevronRight size={14} />
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              onOpenShareCard()
+            }}
+            className="mt-2 flex w-full items-center justify-between rounded-lg bg-[#0a0a0a] px-4 py-3 font-tech text-xs text-white transition-opacity hover:opacity-85"
+          >
+            <span className="inline-flex items-center gap-2">
+              <span className="size-2 rounded-full bg-[#d71921]" aria-hidden="true" />
+              <span>SHAREABLE PROFILE CARD</span>
+            </span>
+            <DotChevronRight size={14} />
+          </button>
         </div>
+      </div>
+    </div>
+  )
+}
+
+interface ShareCardModalProps {
+  open: boolean
+  onClose: () => void
+}
+
+export function ShareCardModal({ open, onClose }: ShareCardModalProps) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return (
+    <div
+      data-lenis-prevent="true"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm overscroll-contain"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shareable Profile Card"
+      onClick={onClose}
+    >
+      <div
+        data-lenis-prevent="true"
+        data-modal-scroll="true"
+        className="max-h-[92vh] w-full max-w-[460px] overflow-y-auto overscroll-contain"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-2.5 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close shareable profile card"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#121215]/95 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-white uppercase transition-colors hover:bg-white hover:text-[#0a0a0a]"
+          >
+            <span>CLOSE</span>
+            <DotClose size={13} />
+          </button>
+        </div>
+        <ShareableProfileCard />
       </div>
     </div>
   )

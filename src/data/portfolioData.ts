@@ -18,7 +18,7 @@ export interface ProjectItem {
   liveUrl?: string
   context: string
   year: string
-  schematic: 'aquapay' | 'ems' | 'gitcrawler' | 'collab' | 'gtavi' | 'ping'
+  schematic: 'aquapay' | 'gitcrawler' | 'collab' | 'gtavi' | 'ping'
   gallery?: ProjectGalleryItem[]
 }
 
@@ -176,28 +176,8 @@ export const PROJECTS: ProjectItem[] = [
     schematic: 'aquapay',
   },
   {
-    id: 'ems',
-    code: 'BUILD ( 02 )',
-    title: 'Employee Management System',
-    shortLabel: 'EMS SYSTEM',
-    category: 'REACT SYSTEMS',
-    tagline: 'Role-Based Task & Workforce Workflow App',
-    summary:
-      'A responsive employee management platform built in React.js enabling admins to assign and oversee tasks while employees track, accept, and update their task lifecycles.',
-    highlights: [
-      'Separated Admin and Employee views using React Context API for global state.',
-      'Persisted workforce records and task statuses seamlessly with LocalStorage.',
-      'Structured reusable UI components for task cards, status counters, and assignment forms.',
-    ],
-    stack: ['React.js', 'JavaScript', 'Context API', 'HTML / CSS'],
-    repoUrl: 'https://github.com/Harsh-Patel174/EMS-Employee-Management-System-',
-    context: 'React Architecture Project',
-    year: '2026',
-    schematic: 'ems',
-  },
-  {
     id: 'gitcrawler',
-    code: 'BUILD ( 03 )',
+    code: 'BUILD ( 02 )',
     title: 'GitCrawler',
     shortLabel: 'GITCRAWLER',
     category: 'FRONTEND & APIS',
@@ -218,7 +198,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'collab',
-    code: 'BUILD ( 04 )',
+    code: 'BUILD ( 03 )',
     title: 'Collab',
     shortLabel: 'COLLAB',
     category: 'REACT SYSTEMS',
@@ -281,7 +261,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'gtavi-landing',
-    code: 'BUILD ( 05 )',
+    code: 'BUILD ( 04 )',
     title: 'GTA VI Animated Landing',
     shortLabel: 'GTA VI UI',
     category: 'UI / MOTION',
@@ -314,7 +294,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ping',
-    code: 'BUILD ( 06 )',
+    code: 'BUILD ( 05 )',
     title: 'Ping Chat',
     shortLabel: 'PING CHAT',
     category: 'REALTIME & NODE',
