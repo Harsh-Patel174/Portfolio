@@ -20,18 +20,20 @@ export function HeroIdBadge() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    if (reduced || !finePointer) return
+    if (reduced) return
 
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const stage = stageRef.current
     const assembly = assemblyRef.current
     if (!stage || !assembly) return
 
     const trackRoot = stage.closest('#hero') ?? stage
 
-    const target = { rx: 0, ry: 0, rz: 0, px: 75, py: 22 }
-    const current = { rx: 0, ry: 0, rz: 0, px: 75, py: 22 }
+    const pointerTarget = { rx: 0, ry: 0, rz: 0, px: 56, py: 24 }
+    const current = { rx: 0, ry: 0, rz: 0, px: 56, py: 24, pointerMix: 0 }
+    let pointerActiveUntil = 0
     let rafId = 0
+    let startTs: number | null = null
 
     const onPointerMove = (e: Event) => {
       const pe = e as PointerEvent
@@ -44,28 +46,45 @@ export function HeroIdBadge() {
       const nx = Math.max(-1, Math.min(1, (pe.clientX - cx) / 340))
       const ny = Math.max(-1, Math.min(1, (pe.clientY - cy) / 300))
 
-      target.ry = nx * 9
-      target.rx = -ny * 7
-      target.rz = nx * 2.2
-      target.px = 50 + nx * 32
-      target.py = 30 + ny * 26
+      pointerTarget.ry = nx * 9
+      pointerTarget.rx = -ny * 7
+      pointerTarget.rz = nx * 2.2
+      pointerTarget.px = 50 + nx * 32
+      pointerTarget.py = 30 + ny * 26
+      pointerActiveUntil = performance.now() + 1800
     }
 
     const onPointerLeave = () => {
-      target.rx = 0
-      target.ry = 0
-      target.rz = 0
-      target.px = 75
-      target.py = 22
+      pointerActiveUntil = 0
     }
 
-    const tick = () => {
-      const ease = 0.09
-      current.rx += (target.rx - current.rx) * ease
-      current.ry += (target.ry - current.ry) * ease
-      current.rz += (target.rz - current.rz) * ease
-      current.px += (target.px - current.px) * ease
-      current.py += (target.py - current.py) * ease
+    const tick = (now: number) => {
+      if (startTs === null) startTs = now
+      const t = (now - startTs) / 1000
+
+      // Gentle multi-sine air drift so the hanging lanyard card moves organically on its own
+      const breezeRy = Math.sin(t * 0.85) * 4.4 + Math.sin(t * 0.37 + 1.1) * 2.2
+      const breezeRx = Math.cos(t * 0.62 + 0.4) * 2.6 + Math.sin(t * 1.15) * 0.9
+      const breezeRz = Math.sin(t * 0.55 + 2.0) * 1.7 + Math.cos(t * 0.28) * 0.75
+      const breezePx = 56 + Math.sin(t * 0.85) * 16
+      const breezePy = 24 + Math.cos(t * 0.62) * 12
+
+      const hasRecentPointer = finePointer && performance.now() < pointerActiveUntil
+      const mixTarget = hasRecentPointer ? 1 : 0
+      current.pointerMix += (mixTarget - current.pointerMix) * 0.045
+
+      const targetRy = breezeRy * (1 - current.pointerMix * 0.65) + pointerTarget.ry * current.pointerMix
+      const targetRx = breezeRx * (1 - current.pointerMix * 0.65) + pointerTarget.rx * current.pointerMix
+      const targetRz = breezeRz * (1 - current.pointerMix * 0.65) + pointerTarget.rz * current.pointerMix
+      const targetPx = breezePx * (1 - current.pointerMix) + pointerTarget.px * current.pointerMix
+      const targetPy = breezePy * (1 - current.pointerMix) + pointerTarget.py * current.pointerMix
+
+      const ease = 0.08
+      current.rx += (targetRx - current.rx) * ease
+      current.ry += (targetRy - current.ry) * ease
+      current.rz += (targetRz - current.rz) * ease
+      current.px += (targetPx - current.px) * ease
+      current.py += (targetPy - current.py) * ease
 
       assembly.style.transform = `rotateY(${current.ry.toFixed(3)}deg) rotateX(${current.rx.toFixed(3)}deg) rotateZ(${current.rz.toFixed(3)}deg)`
 
@@ -76,13 +95,17 @@ export function HeroIdBadge() {
       rafId = window.requestAnimationFrame(tick)
     }
 
-    trackRoot.addEventListener('pointermove', onPointerMove, { passive: true })
-    trackRoot.addEventListener('pointerleave', onPointerLeave)
+    if (finePointer) {
+      trackRoot.addEventListener('pointermove', onPointerMove, { passive: true })
+      trackRoot.addEventListener('pointerleave', onPointerLeave)
+    }
     rafId = window.requestAnimationFrame(tick)
 
     return () => {
-      trackRoot.removeEventListener('pointermove', onPointerMove)
-      trackRoot.removeEventListener('pointerleave', onPointerLeave)
+      if (finePointer) {
+        trackRoot.removeEventListener('pointermove', onPointerMove)
+        trackRoot.removeEventListener('pointerleave', onPointerLeave)
+      }
       window.cancelAnimationFrame(rafId)
     }
   }, [])
