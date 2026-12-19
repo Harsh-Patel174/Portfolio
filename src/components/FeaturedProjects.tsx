@@ -1,6 +1,6 @@
 import { PROJECTS, type ProjectItem } from '../data/portfolioData'
 import { ProjectSchematic } from './CardSchematics'
-import { DotChevronRight } from './DotIcons'
+import { DotChevronRight, DotExternalIcon } from './DotIcons'
 
 interface FeaturedProjectsProps {
   onSelectProject: (project: ProjectItem) => void
@@ -106,31 +106,53 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
           </button>
 
           {/* Bottom-Right Compact Card — GitCrawler */}
-          <button
-            type="button"
+          <div
             data-card="true"
             data-gsap-item="true"
-            onClick={() => onSelectProject(gitcrawler)}
             className="group flex w-[82vw] shrink-0 snap-start flex-col text-left transition-opacity duration-300 md:col-span-5 md:w-auto"
           >
-            <div className="flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg bg-black/[0.04] md:aspect-[16/10]">
-              <div className="flex shrink-0 items-center justify-between px-3 pt-2.5">
+            <button
+              type="button"
+              onClick={() => onSelectProject(gitcrawler)}
+              className="flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg bg-black/[0.04] text-left md:aspect-[16/10]"
+              aria-label={`Inspect ${gitcrawler.title}`}
+            >
+              <div className="flex w-full shrink-0 items-center justify-between px-3 pt-2.5">
                 <span className="font-ndot text-xs text-neutral-600">{gitcrawler.code}</span>
                 <span className="font-tech text-[10px] text-neutral-500">GITHUB REST API</span>
               </div>
-              <div className="min-h-0 flex-1">
+              <div className="min-h-0 w-full flex-1">
                 <ProjectSchematic type={gitcrawler.schematic} />
               </div>
-            </div>
+            </button>
 
-            <div className="mt-3 flex items-center gap-1.5 font-tech text-xs text-[#0a0a0a]">
-              <span className="underline decoration-black/40 underline-offset-4 group-hover:decoration-black">
-                {gitcrawler.shortLabel}
-              </span>
-              <DotChevronRight size={14} />
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => onSelectProject(gitcrawler)}
+                className="flex items-center gap-1.5 font-tech text-xs text-[#0a0a0a]"
+              >
+                <span className="underline decoration-black/40 underline-offset-4 group-hover:decoration-black">
+                  {gitcrawler.shortLabel}
+                </span>
+                <DotChevronRight size={14} />
+              </button>
+
+              {gitcrawler.liveUrl && (
+                <a
+                  href={gitcrawler.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-[#0a0a0a] uppercase transition-colors hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white"
+                >
+                  <span className="size-1.5 rounded-full bg-[#d71921]" aria-hidden="true" />
+                  <span>LIVE</span>
+                  <DotExternalIcon size={11} />
+                </a>
+              )}
             </div>
             <p className="mt-1 text-sm text-neutral-600">{gitcrawler.tagline}</p>
-          </button>
+          </div>
         </div>
       </div>
     </section>
