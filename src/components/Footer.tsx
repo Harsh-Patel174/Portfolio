@@ -22,7 +22,7 @@ export function Footer({
   return (
     <footer
       data-gsap="reveal"
-      className="relative z-10 mt-16 w-full px-2 pb-8 pt-12 text-[#0a0a0a] md:mt-24"
+      className="relative z-10 mt-16 w-full px-2 pb-4 pt-12 text-[#0a0a0a] md:mt-24 md:pb-6"
     >
       <div className="grid grid-cols-6 gap-6 px-2 md:grid-cols-12 md:gap-2 md:px-0">
         {/* Left Wordmark (4 cols on desktop) */}
@@ -233,6 +233,13 @@ export function Footer({
           <span>PARUL UNIVERSITY · BCA 2027</span>
           <span>REACT + TS</span>
         </div>
+      </div>
+
+      {/* Full-Width Oversized Bottom Wordmark Signature */}
+      <div className="mt-10 w-full overflow-hidden border-t border-black/10 pt-8 md:mt-14 md:pt-10">
+        <p className="font-ndot text-center text-[clamp(2.8rem,13vw,16.5rem)] leading-[0.8] tracking-[-0.05em] whitespace-nowrap text-[#0a0a0a] uppercase select-none">
+          HARSH N PATEL
+        </p>
       </div>
     </footer>
   )
